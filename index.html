@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAYRBENCH — Know if touch will work before you build</title>
+  <meta name="description" content="LAYRBENCH is a modular material-qualification bench, in development, for hidden capacitive interfaces. Test overlays, measure touch performance and validate sensing configurations before manufacturing.">
+  <meta name="theme-color" content="#101720">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LAYRBENCH — Know if touch will work before you build">
+  <meta property="og:description" content="A modular material-qualification bench for hidden capacitive interfaces. Under development; seeking early engineering partners.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============================== NAV ============================== -->
+<header class="site-header" id="site-header">
+  <div class="container nav-wrap">
+    <a href="#top" class="brand" aria-label="LAYRBENCH home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 26 20 33 34 26 20 19Z" fill="#1B3045" stroke="#A6B4C2" stroke-width="1"/><path d="M6 20 20 27 34 20 20 13Z" fill="#BA8A59"/><path d="M6 14 20 21 34 14 20 7Z" fill="none" stroke="#55C3E5" stroke-width="1.6"/></svg>
+      <span>LAYRBENCH</span>
+    </a>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#technology">Technology</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#modularity">Modularity</a></li>
+        <li><a href="#applications">Applications</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-small btn-outline nav-cta" data-intent="pilot">Discuss a pilot</a>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+      <span class="sr-only">Menu</span><span class="bar"></span><span class="bar"></span>
+    </button>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
+</header>
+
+<main id="main">
+
+<!-- ============================== 1 HERO ============================== -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="container hero-layout">
+    <div class="hero-copy">
+      <p class="eyebrow mono">Modular material characterisation / Capacitive touch validation</p>
+      <h1 id="hero-title">Know if touch will work <em>before you build.</em></h1>
+      <p class="lead">A modular material-qualification bench for hidden capacitive interfaces. Test overlays, measure touch performance and validate sensing configurations before manufacturing.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#technology">Explore the technology <span aria-hidden="true">→</span></a>
+        <a class="btn btn-outline" href="#contact" data-intent="pilot">Discuss a pilot</a>
+      </div>
+      <dl class="hero-facts">
+        <div><dt class="mono">Input</dt><dd>Your overlay sample — wood, glass, acrylic, plastic, stone</dd></div>
+        <div><dt class="mono">Method</dt><dd>Passive multi-gap probing, then controlled reference touches</dd></div>
+        <div><dt class="mono">Output</dt><dd>PASS / WARN / FAIL against <i>your</i> criteria, plus a configuration report</dd></div>
+      </dl>
+    </div>
+    <figure class="hero-visual">
+      <div class="visual-frame">
+        <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+        <svg id="hero-product" class="lb-product is-exploded" viewBox="-215 -235 685 470" role="img" aria-labelledby="hero-svg-title hero-svg-desc">
+          <title id="hero-svg-title">LAYRBENCH conceptual exploded view</title>
+          <desc id="hero-svg-desc">A benchtop instrument with a cartridge dock. A probe electrode cartridge, a sample holder frame and a wooden material coupon assemble on top of it, and a grounded reference stylus touches the surface.</desc>
+        </svg>
+        <div class="hero-readout mono" id="hero-readout" aria-live="off">
+          <span class="dot"></span><span id="hero-readout-text">Assembling…</span>
+        </div>
+      </div>
+      <figcaption class="visual-caption mono">
+        <span>Fig. 01 — Conceptual render. Research prototype in development.</span>
+        <button class="text-btn" id="hero-toggle" type="button" aria-pressed="false">Show exploded view</button>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="container hero-status mono">
+    <span><i class="status-dot amber"></i>Status: research prototype</span>
+    <span>Not yet commercially available</span>
+    <span>Seeking early engineering partners</span>
+  </div>
+</section>
+
+<!-- ============================== 2 PROBLEM ============================== -->
+<section class="section light" id="problem" aria-labelledby="problem-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="section-index mono">02 / The problem</p>
+      <h2 id="problem-title">The material is part of the circuit.</h2>
+    </header>
+    <div class="problem-layout">
+      <div class="problem-copy reveal">
+        <p class="lead-dark">A hidden capacitive button senses a finger <em>through</em> the surface. That surface — its material, thickness, adhesive, grounding and any air gap — sits inside the electric field. Change it, and the sensing response changes with it.</p>
+        <p>What works behind 3 mm of acrylic may not work behind a stone worktop or an oak veneer. Capacitive controllers can already sense through overlays, and some tune themselves automatically. What teams still lack is a repeatable way to qualify the <em>stack</em> itself — and to do it again every time something changes.</p>
+        <div class="changelog">
+          <p class="mono changelog-title">Experiments get repeated when you change:</p>
+          <ol class="changelog-list">
+            <li><span class="mono">Δ1</span>Overlay material</li>
+            <li><span class="mono">Δ2</span>Overlay thickness</li>
+            <li><span class="mono">Δ3</span>Electrode geometry</li>
+            <li><span class="mono">Δ4</span>Supplier or material batch</li>
+            <li><span class="mono">Δ5</span>Mounting and adhesive conditions</li>
+          </ol>
+        </div>
+      </div>
+      <figure class="material-lab reveal" id="material-lab">
+        <div class="lab-toolbar">
+          <div class="seg" role="radiogroup" aria-label="Overlay material" id="material-tabs"></div>
+        </div>
+        <div class="lab-canvas-wrap">
+          <canvas id="material-canvas" aria-hidden="true"></canvas>
+          <div class="lab-tag mono" id="lab-tag">Same instrument · same cartridge · only the overlay changes</div>
+        </div>
+        <div class="lab-controls">
+          <label class="mono" for="thickness">Overlay thickness <output id="thickness-out">4 mm</output></label>
+          <input type="range" id="thickness" min="1" max="12" step="1" value="4">
+          <div class="lab-readouts">
+            <div><span class="mono k">Stack</span><span id="lab-stack">—</span></div>
+            <div><span class="mono k">Typical εr (literature range)</span><span id="lab-er">—</span></div>
+            <div class="coupling"><span class="mono k">Relative field reaching the surface</span>
+              <span class="meter"><span id="lab-meter"></span></span><span class="meter-note" id="lab-note">—</span></div>
+          </div>
+        </div>
+        <figcaption class="mono fig-note">Fig. 02 — Qualitative illustration of fringing-field coupling, not measured data. Real behaviour also depends on grade, moisture, frequency, adhesive and grounding — which is why it has to be measured.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 3 INTRODUCING ============================== -->
+<section class="section dark" id="technology" aria-labelledby="tech-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="section-index mono">03 / Introducing LAYRBENCH</p>
+      <h2 id="tech-title">One bench. Multiple sensing configurations.</h2>
+      <p class="section-lead">LAYRBENCH is a reusable engineering test instrument. A material coupon sits in a standardised holder above a hot-swappable electrode cartridge. The bench characterises how that stack behaves electrically, runs controlled touch tests, and tells you whether a chosen sensing configuration meets your acceptance criteria.</p>
+    </header>
+
+    <figure class="tech-figure reveal">
+      <svg id="tech-product" class="lb-product is-exploded labelled" viewBox="-215 -240 685 540" role="img" aria-labelledby="tech-svg-title">
+        <title id="tech-svg-title">Labelled exploded view: main controller, cartridge dock, matrix electrode cartridge, sample holder, material coupon, reference stylus, USB connection and a spare probe cartridge.</title>
+      </svg>
+      <figcaption class="mono fig-note">Fig. 03 — Conceptual exploded view. Matrix cartridge installed; probe cartridge shown alongside as a swappable module.</figcaption>
+    </figure>
+
+    <div class="spec-columns reveal">
+      <div class="spec-col">
+        <h3 class="mono">Instrument</h3>
+        <ul>
+          <li>Compact benchtop main unit with reusable sample bed</li>
+          <li>Modular cartridge dock with a standardised interface</li>
+          <li>Removable coupons, adjustable thickness spacers, repeatable positioning</li>
+          <li>Grounded reference stylus for repeatable touches</li>
+        </ul>
+      </div>
+      <div class="spec-col">
+        <h3 class="mono">Electronics</h3>
+        <ul>
+          <li>Current research prototype built on an ESP32-S3</li>
+          <li>Modular sensing electronics behind the dock</li>
+          <li>Production controller deliberately replaceable — not tied to any single, possibly discontinued, chip</li>
+          <li>USB link to the host software</li>
+        </ul>
+      </div>
+      <div class="spec-col">
+        <h3 class="mono">Software</h3>
+        <ul>
+          <li>Live readings, baseline, noise and drift</li>
+          <li>Touch response, sensor-to-sensor comparison, location consistency</li>
+          <li>PASS / WARN / FAIL verdicts against your criteria</li>
+          <li>PDF / CSV reports and configuration-profile export</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="distinction reveal">
+      <div class="dist-col">
+        <p class="mono dist-tag">The test instrument</p>
+        <h3>LAYRBENCH</h3>
+        <p>Lives in the lab. Reused across hundreds of material, thickness and electrode combinations. Its job is to measure, compare and qualify.</p>
+      </div>
+      <div class="dist-arrow" aria-hidden="true">
+        <svg viewBox="0 0 160 60"><line x1="0" y1="30" x2="150" y2="30" stroke="currentColor" stroke-dasharray="4 4"/><path d="M146 24 156 30 146 36" fill="none" stroke="currentColor"/></svg>
+        <span class="mono">report + configuration profile</span>
+      </div>
+      <div class="dist-col">
+        <p class="mono dist-tag">Your production hardware</p>
+        <h3>Your product</h3>
+        <p>Your controller, your electrode layout, your enclosure. LAYRBENCH does not ship inside it — it informs how you design and tune it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 4 HOW IT WORKS ============================== -->
+<section class="section deep" id="how" aria-labelledby="how-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="section-index mono">04 / How it works</p>
+      <h2 id="how-title">From material sample to validated configuration.</h2>
+    </header>
+
+    <div class="stepper">
+      <div class="stepper-visual">
+        <div class="stepper-stage">
+          <svg id="how-product" class="lb-product" data-step="1" viewBox="-190 -150 470 390" role="img" aria-label="Workflow animation on the LAYRBENCH instrument, following the active step"></svg>
+          <div class="step-chip mono" id="step-chip">01 — Insert</div>
+          <div class="verdict-card" id="verdict-card" aria-hidden="true">
+            <p class="mono">Qualification · illustrative</p>
+            <ul>
+              <li><span>Signal-to-noise</span><b class="v pass">PASS</b></li>
+              <li><span>Drift</span><b class="v warn">WARN</b></li>
+              <li><span>Cross-talk</span><b class="v pass">PASS</b></li>
+              <li><span>Location consistency</span><b class="v pass">PASS</b></li>
+            </ul>
+            <p class="mono rec">→ Recommend: probe 5 mm geometry · export profile</p>
+          </div>
+        </div>
+        <div class="step-dots" role="tablist" aria-label="Workflow steps" id="step-dots"></div>
+      </div>
+      <ol class="steps">
+        <li class="step" data-step="1">
+          <span class="step-num mono">01 — Insert</span>
+          <h3>Place the overlay material into the sample holder.</h3>
+          <p>Coupons drop into a standardised holder with adjustable spacers and a thickness reference, so the stack is positioned the same way every time and air gaps are kept to a minimum.</p>
+        </li>
+        <li class="step" data-step="2">
+          <span class="step-num mono">02 — Connect</span>
+          <h3>Select an electrode cartridge.</h3>
+          <p>Button, slider, matrix or probe. The cartridge slides along keyed rails onto spring contacts, and the bench reads its ID to load the right test plan.</p>
+        </li>
+        <li class="step" data-step="3">
+          <span class="step-num mono">03 — Characterise</span>
+          <h3>Measure the passive electrical response and baseline.</h3>
+          <p>With no touch at all, the probe geometry measures how the stack responds at three electrode gaps — building a depth-sensitive electrical profile of the overlay.</p>
+        </li>
+        <li class="step" data-step="4">
+          <span class="step-num mono">04 — Test</span>
+          <h3>Perform controlled touch tests.</h3>
+          <p>A grounded reference stylus replaces the variable human finger. The bench records touch response, noise and how consistent the response is across locations.</p>
+        </li>
+        <li class="step" data-step="5">
+          <span class="step-num mono">05 — Qualify</span>
+          <h3>Generate PASS / WARN / FAIL results.</h3>
+          <p>Every metric is compared with the acceptance criteria you set for the selected configuration. You get a verdict, the margin behind it, and configuration recommendations to export.</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="inside-head reveal">
+      <p class="section-index mono">Inside the measurement</p>
+      <h3 class="h3-large">Two measurements, two different questions.</h3>
+    </div>
+    <div class="inside-grid">
+      <figure class="inside-panel reveal" id="probe-panel">
+        <div class="panel-head">
+          <span class="mono">D · Passive probe scan</span>
+          <button class="text-btn" type="button" id="probe-replay">Replay scan</button>
+        </div>
+        <svg id="probe-svg" viewBox="0 0 560 360" role="img" aria-labelledby="probe-title">
+          <title id="probe-title">Three-gap probe strip with 2, 5 and 10 millimetre electrode gaps being scanned in sequence; each relative response is sent to the software.</title>
+        </svg>
+        <figcaption>
+          <p><strong>What does this stack do to an electric field?</strong> Wider electrode gaps push the fringing field deeper into the overlay. Comparing the response at 2, 5 and 10 mm gives a depth-sensitive profile of the stack — without anyone touching it.</p>
+          <p class="mono fig-note">It characterises electrical behaviour. It does not name the material, and it flags stacks that fall outside the supported range.</p>
+        </figcaption>
+      </figure>
+      <figure class="inside-panel reveal" id="touch-panel">
+        <div class="panel-head">
+          <span class="mono">E · Controlled touch test</span>
+          <button class="text-btn" type="button" id="touch-replay">Replay touch</button>
+        </div>
+        <svg id="touch-svg" viewBox="0 0 560 360" role="img" aria-labelledby="touch-title">
+          <title id="touch-title">Cross-section of material overlay, electrode and sensing electronics. A grounded stylus touches the surface and the change in signal is recorded on a trace.</title>
+        </svg>
+        <figcaption>
+          <p><strong>Does a touch produce a clean, repeatable change?</strong> The grounded stylus couples to the electrode through the overlay. The bench records the shift from baseline, the noise around it and how quickly it settles.</p>
+          <p class="mono fig-note">Trace shape is illustrative.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 5 MODULARITY ============================== -->
+<section class="section dark" id="modularity" aria-labelledby="mod-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="section-index mono">05 / Modular by design <span class="badge">Proposed design</span></p>
+      <h2 id="mod-title">Change the test configuration, not the entire instrument.</h2>
+      <p class="section-lead">One main unit, four hot-swappable cartridges. Each cartridge carries a different electrode geometry on the same mechanical and electrical interface. These are proposed product features of a system in development — not manufactured commercial hardware.</p>
+    </header>
+
+    <div class="swap-layout reveal">
+      <div class="swap-stage-wrap">
+        <div class="swap-stage" id="swap-stage" aria-hidden="true">
+          <div class="swap-plane" id="swap-plane">
+            <div class="dock">
+              <div class="dock-connector" id="dock-connector"></div>
+              <div class="dock-rail top"></div><div class="dock-rail bottom"></div>
+              <div class="dock-label mono">CARTRIDGE DOCK</div>
+            </div>
+            <div class="swap-slot" id="swap-slot"></div>
+          </div>
+        </div>
+        <p class="mono fig-note">Fig. 05 — Cartridges slide along keyed rails and seat onto a spring-contact connector. Conceptual.</p>
+      </div>
+      <div class="swap-side">
+        <div class="detect-panel mono" aria-live="polite">
+          <p class="detect-title"><span class="status-dot" id="detect-dot"></span><span id="detect-state">Dock empty</span></p>
+          <dl>
+            <div><dt>Cartridge</dt><dd id="detect-name">—</dd></div>
+            <div><dt>Geometry</dt><dd id="detect-geo">—</dd></div>
+            <div><dt>Channels</dt><dd id="detect-ch">—</dd></div>
+            <div><dt>Test plan</dt><dd id="detect-plan">—</dd></div>
+          </dl>
+        </div>
+        <div class="cart-picker" role="radiogroup" aria-label="Select cartridge" id="cart-picker"></div>
+        <button class="btn btn-outline btn-small" id="swap-sequence" type="button">Play swap sequence</button>
+      </div>
+    </div>
+
+    <div class="cartridge-rows" id="cartridge-rows"></div>
+
+    <div class="interface-block reveal">
+      <figure class="interface-figure">
+        <svg viewBox="0 0 620 300" id="interface-svg" role="img" aria-labelledby="iface-title">
+          <title id="iface-title">Close-up of the proposed cartridge interface: keyed rail, two alignment pins, spring-contact connector and identification memory.</title>
+        </svg>
+      </figure>
+      <ul class="advantages">
+        <li><span class="mono">A</span><div><h3>Tool-free replacement</h3><p>Slide out, slide in. No screws, no re-wiring.</p></div></li>
+        <li><span class="mono">B</span><div><h3>Standardised electrical connection</h3><p>Every cartridge mates to the same spring-contact connector.</p></div></li>
+        <li><span class="mono">C</span><div><h3>Automatic cartridge identification</h3><p>An on-cartridge ID memory tells the bench what geometry is installed.</p></div></li>
+        <li><span class="mono">D</span><div><h3>Reusable main unit</h3><p>The controller, sample bed and software stay; only the electrodes change.</p></div></li>
+        <li><span class="mono">E</span><div><h3>Expandable configurations</h3><p>New electrode geometries can be added as new cartridges.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 6 SOFTWARE ============================== -->
+<section class="section deep" id="software" aria-labelledby="sw-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="section-index mono">06 / The software</p>
+      <h2 id="sw-title">Every material gets a measurable profile.</h2>
+      <p class="section-lead">Raw measurements become a structured profile: baseline, noise, signal-to-noise, drift, cross-talk, spatial response and a verdict against your criteria. Try it — the dashboard below is an interactive demo running on synthetic data in your browser.</p>
+    </header>
+
+    <div class="dash reveal" id="dashboard">
+      <div class="dash-bar">
+        <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="mono">LAYRBENCH Studio — demo session</span>
+        <span class="demo-flag mono">Illustrative demo data</span>
+      </div>
+      <div class="dash-meta">
+        <label class="meta-item"><span class="mono k">Material stack</span>
+          <select id="dash-material" aria-label="Demo material stack"></select></label>
+        <div class="meta-item"><span class="mono k">Overlay thickness</span><span id="dash-thick" class="val">—</span></div>
+        <div class="meta-item"><span class="mono k">Active cartridge</span><span id="dash-cart" class="val">—</span></div>
+        <div class="meta-item"><span class="mono k">Acceptance profile</span><span class="val">Custom (editable ↓)</span></div>
+        <div class="meta-item verdict-meta"><span class="mono k">Compatibility</span><span id="dash-verdict" class="verdict-pill">—</span></div>
+      </div>
+      <div class="dash-grid">
+        <div class="tile t-live"><div class="tile-head mono"><span>Live channels · raw counts (relative)</span><span class="live"><i></i>live</span></div><canvas id="c-live"></canvas></div>
+        <div class="tile t-snr"><div class="tile-head mono"><span>Signal-to-noise</span></div>
+          <div class="big-num"><span id="snr-val">—</span><small>: 1</small></div>
+          <div class="thresh-bar"><span id="snr-bar"></span><i id="snr-mark"></i></div>
+          <p class="mono tiny" id="snr-note">—</p></div>
+        <div class="tile t-base"><div class="tile-head mono"><span>Baseline &amp; noise</span><span id="noise-val">—</span></div><canvas id="c-base"></canvas></div>
+        <div class="tile t-touch"><div class="tile-head mono"><span>Touch response</span><span id="resp-val">—</span></div><canvas id="c-touch"></canvas></div>
+        <div class="tile t-drift"><div class="tile-head mono"><span>Drift · 60 min</span><span id="drift-val">—</span></div><canvas id="c-drift"></canvas></div>
+        <div class="tile t-xt"><div class="tile-head mono"><span>Cross-talk matrix</span><span id="xt-val">—</span></div><canvas id="c-xt"></canvas></div>
+        <div class="tile t-map"><div class="tile-head mono"><span>Spatial response map</span><span id="uni-val">—</span></div><canvas id="c-map"></canvas></div>
+        <div class="tile t-cmp"><div class="tile-head mono"><span>Material comparison · SNR</span></div><canvas id="c-cmp"></canvas></div>
+        <div class="tile t-verdict">
+          <div class="tile-head mono"><span>Verdict vs. acceptance criteria</span></div>
+          <form class="criteria" id="criteria" onsubmit="return false">
+            <label><span>Min SNR</span><input type="number" id="cr-snr" value="15" min="1" max="100" step="1"></label>
+            <label><span>Max drift %/h</span><input type="number" id="cr-drift" value="2" min="0.1" max="20" step="0.1"></label>
+            <label><span>Max cross-talk %</span><input type="number" id="cr-xt" value="10" min="1" max="50" step="1"></label>
+            <label><span>Min uniformity %</span><input type="number" id="cr-uni" value="80" min="10" max="100" step="1"></label>
+          </form>
+          <ul class="verdict-list mono" id="verdict-list"></ul>
+          <div class="export-row">
+            <button class="btn btn-primary btn-small" type="button" data-open-report>Generate report</button>
+            <button class="btn btn-outline btn-small" type="button" id="export-csv">CSV</button>
+            <button class="btn btn-outline btn-small" type="button" id="export-profile">Profile</button>
+          </div>
+        </div>
+      </div>
+      <p class="dash-foot mono">All values are synthetic, generated in your browser to demonstrate the interface. They are not measurements from LAYRBENCH hardware and are not compatibility claims for any material.</p>
+    </div>
+
+    <div class="report-flow reveal" id="report-flow">
+      <div class="rf-copy">
+        <p class="section-index mono">G · Report generation</p>
+        <h3 class="h3-large">Measurements in. A qualification report out.</h3>
+        <p>Each run is packaged into a traceable report: the stack, the cartridge, the criteria, every metric with its margin, the verdict and recommended configuration — exportable as PDF and CSV, with a machine-readable configuration profile for your firmware team.</p>
+        <button class="btn btn-primary" type="button" data-open-report>Open sample report</button>
+      </div>
+      <div class="rf-visual" aria-hidden="true">
+        <div class="rf-stream" id="rf-stream"></div>
+        <div class="rf-doc" id="rf-doc">
+          <div class="rf-line h"></div><div class="rf-line s"></div>
+          <div class="rf-block"><i></i><i></i><i></i></div>
+          <div class="rf-rows"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="rf-stamp mono">WARN</div>
+          <div class="rf-pdf mono">PDF · CSV · JSON</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 7 APPLICATIONS ============================== -->
+<section class="section light" id="applications" aria-labelledby="app-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="section-index mono">07 / Applications</p>
+      <h2 id="app-title">Built for the people who engineer hidden touch.</h2>
+      <p class="section-lead">We are starting where hidden touch is being designed into everyday surfaces today — furniture, interiors and product development teams. Harder qualification regimes come later.</p>
+    </header>
+    <div class="app-legend mono reveal">
+      <span><i class="lg initial"></i>Initial focus</span>
+      <span><i class="lg next"></i>Expansion</span>
+      <span><i class="lg future"></i>Long-term opportunity</span>
+    </div>
+    <ol class="app-list" id="app-list">
+      <li class="app reveal initial">
+        <span class="app-num mono">01</span>
+        <svg class="app-icon" viewBox="0 0 80 56" aria-hidden="true"><rect x="6" y="14" width="68" height="34" fill="none" stroke="currentColor"/><line x1="6" y1="22" x2="74" y2="22" stroke="currentColor"/><path d="M10 30c10-3 20 3 30 0s20-3 30 0M10 38c10-3 20 3 30 0s20-3 30 0" fill="none" stroke="currentColor" stroke-width=".7" opacity=".6"/><circle cx="58" cy="33" r="5" class="pulse-ring" fill="none"/></svg>
+        <div class="app-body"><h3>Furniture and modular kitchens</h3><p>Hidden touch controls behind wooden furniture, worktops and cabinets.</p></div>
+        <span class="app-tag mono">Initial focus</span>
+      </li>
+      <li class="app reveal initial">
+        <span class="app-num mono">02</span>
+        <svg class="app-icon" viewBox="0 0 80 56" aria-hidden="true"><rect x="20" y="6" width="40" height="44" fill="none" stroke="currentColor"/><circle cx="40" cy="20" r="5" class="pulse-ring" fill="none"/><circle cx="40" cy="36" r="5" fill="none" stroke="currentColor" opacity=".5"/></svg>
+        <div class="app-body"><h3>Smart-home interfaces</h3><p>Invisible buttons and touch surfaces integrated into interiors.</p></div>
+        <span class="app-tag mono">Initial focus</span>
+      </li>
+      <li class="app reveal next">
+        <span class="app-num mono">03</span>
+        <svg class="app-icon" viewBox="0 0 80 56" aria-hidden="true"><rect x="8" y="8" width="64" height="40" fill="none" stroke="currentColor"/><rect x="14" y="14" width="52" height="28" fill="none" stroke="currentColor" stroke-dasharray="3 2"/><circle cx="26" cy="28" r="4" class="pulse-ring" fill="none"/><circle cx="40" cy="28" r="4" fill="none" stroke="currentColor" opacity=".5"/><circle cx="54" cy="28" r="4" fill="none" stroke="currentColor" opacity=".5"/></svg>
+        <div class="app-body"><h3>Industrial control panels</h3><p>Touch controls behind protective and replaceable surfaces.</p></div>
+        <span class="app-tag mono">Expansion</span>
+      </li>
+      <li class="app reveal initial">
+        <span class="app-num mono">04</span>
+        <svg class="app-icon" viewBox="0 0 80 56" aria-hidden="true"><path d="M10 44h60M18 44V24h14v20M38 44V14h14v30M58 44V30" fill="none" stroke="currentColor"/><circle cx="45" cy="10" r="3" class="pulse-ring" fill="none"/></svg>
+        <div class="app-body"><h3>Product design and R&amp;D laboratories</h3><p>Testing materials, thicknesses, electrode layouts and touch reliability before production.</p></div>
+        <span class="app-tag mono">Initial focus</span>
+      </li>
+      <li class="app reveal future">
+        <span class="app-num mono">05</span>
+        <svg class="app-icon" viewBox="0 0 80 56" aria-hidden="true"><path d="M14 46c0-18 10-32 26-32s26 14 26 32" fill="none" stroke="currentColor"/><path d="M22 46c0-12 8-22 18-22s18 10 18 22" fill="none" stroke="currentColor" stroke-dasharray="2 3" opacity=".6"/></svg>
+        <div class="app-body"><h3>Robotics research</h3><p>Long-term application for replaceable robotic covers and artificial skin.</p></div>
+        <span class="app-tag mono">Long-term</span>
+      </li>
+      <li class="app reveal future">
+        <span class="app-num mono">06</span>
+        <svg class="app-icon" viewBox="0 0 80 56" aria-hidden="true"><path d="M8 40c8-14 20-22 32-22s24 8 32 22" fill="none" stroke="currentColor"/><line x1="8" y1="40" x2="72" y2="40" stroke="currentColor"/><circle cx="40" cy="30" r="4" fill="none" stroke="currentColor" opacity=".5"/></svg>
+        <div class="app-body"><h3>Automotive interiors</h3><p>Future application requiring automotive-grade qualification.</p></div>
+        <span class="app-tag mono">Long-term</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================== 8 VALIDATION ============================== -->
+<section class="section dark" id="validation" aria-labelledby="val-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="section-index mono">08 / Engineering validation</p>
+      <h2 id="val-title">Test the stack. Measure the margin.</h2>
+      <p class="section-lead">A verdict is only meaningful relative to something. LAYRBENCH evaluates compatibility relative to the selected sensing configuration and the acceptance criteria you define — and reports how much margin sits behind each result.</p>
+    </header>
+
+    <div class="formula reveal mono" aria-label="Verdict equals measurements of the stack, compared with the selected configuration and your acceptance criteria">
+      <span class="f-term">Stack measurements</span><span class="f-op">×</span>
+      <span class="f-term">Selected configuration</span><span class="f-op">vs.</span>
+      <span class="f-term">Your acceptance criteria</span><span class="f-op">→</span>
+      <span class="f-term f-out"><b class="v pass">PASS</b><b class="v warn">WARN</b><b class="v fail">FAIL</b> + margin</span>
+    </div>
+
+    <div class="val-layout">
+      <ul class="variables reveal">
+        <li><span class="mono">V1</span><b>Material type and thickness</b><p>Recorded per coupon with the holder's thickness reference.</p></li>
+        <li><span class="mono">V2</span><b>Mounting gaps</b><p>Spacer settings and contact conditions, held repeatable.</p></li>
+        <li><span class="mono">V3</span><b>Baseline electrical response</b><p>Untouched response of each electrode through the stack.</p></li>
+        <li><span class="mono">V4</span><b>Touch-induced response</b><p>Change from baseline under the reference stylus.</p></li>
+        <li><span class="mono">V5</span><b>Signal-to-noise ratio</b><p>Touch response relative to baseline noise.</p></li>
+        <li><span class="mono">V6</span><b>Environmental drift</b><p>Baseline movement over time and conditions.</p></li>
+        <li><span class="mono">V7</span><b>Cross-electrode interference</b><p>Response leaking to neighbouring electrodes.</p></li>
+        <li><span class="mono">V8</span><b>Location consistency</b><p>How uniform the response is across the surface.</p></li>
+      </ul>
+      <div class="compare reveal">
+        <div class="compare-head">
+          <span class="mono">Stack comparison · margin to criteria</span>
+          <span class="demo-flag mono">Illustrative demo data</span>
+        </div>
+        <div class="compare-table" id="compare-table" role="table" aria-label="Illustrative comparison of demo material stacks against acceptance criteria"></div>
+        <p class="mono fig-note">Bars show each demo value relative to its threshold (tick). Criteria are shared with the dashboard above — change them there and this table updates. No values here are measured, and no material is guaranteed compatible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 9 PILOT / ABOUT ============================== -->
+<section class="section deep" id="about" aria-labelledby="about-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="section-index mono">09 / Development and pilot program</p>
+      <h2 id="about-title">Built for engineering teams. Evolving through real materials.</h2>
+      <p class="section-lead">LAYRBENCH is under development. The research prototype is being built now, and the sensing architecture and product claims are still to be validated experimentally. We want that validation to happen on the materials real teams actually use — so we are looking for early engineering partners.</p>
+    </header>
+
+    <div class="pilot-layout">
+      <div class="status-track reveal">
+        <p class="mono col-title">Where we are</p>
+        <ol class="track">
+          <li class="now"><span class="mono">Now</span><b>Research prototype</b><p>ESP32-S3-based bench, cartridge concepts, measurement software.</p></li>
+          <li class="next"><span class="mono">Next</span><b>Sensing architecture validation</b><p>Experimental validation of the probe and touch-test methods.</p></li>
+          <li class="next"><span class="mono">With partners</span><b>Pilot material evaluations</b><p>Real coupons, real acceptance criteria, shared reports.</p></li>
+          <li><span class="mono">Later</span><b>Production instrument</b><p>Production controller selection, cartridge interface freeze.</p></li>
+        </ol>
+      </div>
+      <div class="invite reveal">
+        <p class="mono col-title">Who we want to work with</p>
+        <ul class="invite-list">
+          <li>Furniture manufacturers</li>
+          <li>Smart-home hardware developers</li>
+          <li>Embedded product designers</li>
+          <li>Industrial panel manufacturers</li>
+          <li>Research laboratories</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#contact" data-intent="material">Submit a material for evaluation</a>
+          <a class="btn btn-outline" href="#contact" data-intent="partner">Become an early design partner</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="model reveal">
+      <p class="mono col-title">How the business is intended to work</p>
+      <ol class="model-list">
+        <li><span class="mono">01</span><b>Material qualification service</b><p>Send overlay samples; receive measurement reports.</p></li>
+        <li><span class="mono">02</span><b>Instrument &amp; cartridges</b><p>The reusable bench and sensing cartridges for in-house labs.</p></li>
+        <li><span class="mono">03</span><b>Software</b><p>Material profiles, test history and configuration exports.</p></li>
+        <li class="later"><span class="mono">04 · later</span><b>OEM licensing</b><p>Calibration algorithms and reference integration.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 10 FINAL CTA ============================== -->
+<section class="section final" id="contact" aria-labelledby="final-title">
+  <div class="final-field" aria-hidden="true"><canvas id="final-canvas"></canvas></div>
+  <div class="container final-layout">
+    <div class="final-copy reveal">
+      <p class="section-index mono">10 / Contact</p>
+      <h2 id="final-title">Before you manufacture the surface, qualify it.</h2>
+      <p class="section-lead">Help us build a more repeatable way to engineer hidden capacitive touch.</p>
+      <button class="btn btn-primary btn-large" type="button" id="talk-btn">Talk to the LAYRBENCH team</button>
+    </div>
+    <form class="contact-form reveal" id="contact-form" novalidate>
+      <p class="form-notice mono" role="note">Preview site: this form is not yet connected to a backend. Nothing is transmitted — on submit we prepare your message so you can copy it.</p>
+      <div class="field-row">
+        <label>Name<input name="name" id="f-name" autocomplete="name" required></label>
+        <label>Organisation<input name="org" autocomplete="organization"></label>
+      </div>
+      <div class="field-row">
+        <label>I'm interested in
+          <select name="intent" id="f-intent">
+            <option value="pilot">Discussing a pilot</option>
+            <option value="material">Submitting a material for evaluation</option>
+            <option value="partner">Becoming an early design partner</option>
+            <option value="other">Something else</option>
+          </select>
+        </label>
+        <label>Sector
+          <select name="sector">
+            <option>Furniture / modular kitchens</option>
+            <option>Smart-home hardware</option>
+            <option>Embedded product design</option>
+            <option>Industrial panels</option>
+            <option>Research laboratory</option>
+            <option>Other</option>
+          </select>
+        </label>
+      </div>
+      <label>Material stack (optional)<input name="stack" placeholder="e.g. 6 mm oak veneer on MDF, adhesive-bonded"></label>
+      <label>Message<textarea name="message" rows="4" required placeholder="What are you trying to make touch-sensitive?"></textarea></label>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Prepare message</button>
+        <p class="form-status mono" id="form-status" aria-live="polite"></p>
+      </div>
+      <div class="form-output" id="form-output" hidden>
+        <pre id="form-pre"></pre>
+        <button class="btn btn-outline btn-small" type="button" id="copy-msg">Copy message</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-layout">
+    <div>
+      <a href="#top" class="brand"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 26 20 33 34 26 20 19Z" fill="#1B3045" stroke="#A6B4C2" stroke-width="1"/><path d="M6 20 20 27 34 20 20 13Z" fill="#BA8A59"/><path d="M6 14 20 21 34 14 20 7Z" fill="none" stroke="#55C3E5" stroke-width="1.6"/></svg><span>LAYRBENCH</span></a>
+      <p>Modular material qualification and capacitive touch calibration.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="#technology">Technology</a></li>
+        <li><a href="#applications">Applications</a></li>
+        <li><a href="#about">Pilot program</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button type="button" class="link-btn" id="privacy-open">Privacy</button></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-legal mono">
+    <span>LAYRBENCH is a product in development. Product drawings are conceptual; features described are proposed and not yet experimentally validated. All dashboard and report values on this site are illustrative demo data.</span>
+  </div>
+</footer>
+
+<!-- ============================== DIALOGS ============================== -->
+<dialog class="modal report-modal" id="report-modal" aria-labelledby="report-heading">
+  <div class="modal-bar">
+    <span class="mono">Sample qualification report · illustrative</span>
+    <div class="modal-actions">
+      <button class="btn btn-small btn-outline" type="button" id="report-print">Print / save as PDF</button>
+      <button class="btn btn-small btn-outline" type="button" id="report-csv">Download CSV</button>
+      <button class="icon-btn" type="button" data-close aria-label="Close report">✕</button>
+    </div>
+  </div>
+  <div class="modal-scroll"><article class="report-page" id="report-page"></article></div>
+</dialog>
+
+<dialog class="modal privacy-modal" id="privacy-modal" aria-labelledby="privacy-heading">
+  <div class="modal-bar"><span class="mono">Privacy</span><button class="icon-btn" type="button" data-close aria-label="Close privacy notice">✕</button></div>
+  <div class="privacy-body">
+    <h2 id="privacy-heading">Privacy notice (preview site)</h2>
+    <p>This preview website does not use cookies, analytics or third-party scripts, and it loads no external resources.</p>
+    <p>The contact form is not connected to any server. Text you enter stays in your browser and is only used to prepare a message you can copy. Nothing is transmitted or stored by us.</p>
+    <p>Dashboard, report and export files are generated locally in your browser from synthetic demo data.</p>
+    <p class="mono fig-note">A full privacy policy will be published before any data collection is enabled.</p>
+  </div>
+</dialog>
+
+<script src="js/iso.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/visuals.js" defer></script>
+<script src="js/dashboard.js" defer></script>
+</body>
+</html>
